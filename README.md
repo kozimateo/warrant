@@ -34,11 +34,16 @@ On first start, Warrant creates three demo identities (`acme-finance` as the roo
 ```python
 from examples.agent_tool_guard import guarded
 
-@guarded("payments:create", resource=lambda a: f"vendor/{a['vendor_id']}", amount=lambda a: a["amount"])
-def create_payment(vendor_id, amount, currency="EUR"):
-    ...
 
-create_payment(vendor_id=4471, amount=240, currency="EUR", warrant=token)  # raises Denied with the reason
+@guarded(
+    "payments:create", resource=lambda a: f"vendor/{a['vendor_id']}", amount=lambda a: a["amount"]
+)
+def create_payment(vendor_id, amount, currency="EUR"): ...
+
+
+create_payment(
+    vendor_id=4471, amount=240, currency="EUR", warrant=token
+)  # raises Denied with the reason
 ```
 
 ### Library
@@ -47,10 +52,27 @@ create_payment(vendor_id=4471, amount=240, currency="EUR", warrant=token)  # rai
 from warrant.core import Key, issue, delegate
 from warrant.verifier import Verifier
 
-root = Key.generate("acme-finance"); bot = Key.generate("agent:invoice-bot")
-v = Verifier("warrant.db"); v.trust(root.kid, root.public_b64()); v.trust(bot.kid, bot.public_b64(), root=False)
-w = issue(root, bot.kid, [{"action": "payments:create", "resource": "vendor/*", "max_amount": 500, "currency": "EUR", "uses": 20}], aud="payments-api", max_depth=1)
-v.check(w, "payments:create", "vendor/4471", 240, "EUR", "payments-api")   # {"allow": True, ...}
+root = Key.generate("acme-finance")
+bot = Key.generate("agent:invoice-bot")
+v = Verifier("warrant.db")
+v.trust(root.kid, root.public_b64())
+v.trust(bot.kid, bot.public_b64(), root=False)
+w = issue(
+    root,
+    bot.kid,
+    [
+        {
+            "action": "payments:create",
+            "resource": "vendor/*",
+            "max_amount": 500,
+            "currency": "EUR",
+            "uses": 20,
+        }
+    ],
+    aud="payments-api",
+    max_depth=1,
+)
+v.check(w, "payments:create", "vendor/4471", 240, "EUR", "payments-api")  # {"allow": True, ...}
 ```
 
 Reason codes: `ok`, `bad_signature`, `unknown_issuer`, `broken_chain`, `widening`, `not_delegable`, `revoked`, `expired`, `not_yet_valid`, `wrong_audience`, `out_of_scope`, `over_limit`, `currency`, `uses_exhausted`, `budget_exhausted`.
