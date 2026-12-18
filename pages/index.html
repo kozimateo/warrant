@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Warrant · permissions for AI agents</title><meta name="theme-color" content="#0b1530">
-<link rel="stylesheet" href="/static/warrant.css"></head>
+<link rel="stylesheet" href="/static/kit.css"><link rel="stylesheet" href="/static/warrant.css"></head>
 <body>
-<header class="mast"><div class="seal sm" aria-hidden="true"><span>W</span></div><b>WARRANT</b><span class="tag">Verifiable permissions for AI agents</span><span class="grow"></span><span id="logok" class="log"></span></header>
+<header class="bs-head"><a class="wm" href="/">Warrant</a><div class="tools"><span class="what">Verifiable permissions for AI agents</span><span id="logok" class="log"></span></div></header>
 <main>
   <section class="col issue">
     <h2>Issue</h2>
@@ -14,19 +14,19 @@
     <div class="g2"><label>Valid for<select id="ttl"><option value="900">15 minutes</option><option value="3600" selected>1 hour</option><option value="86400">1 day</option><option value="604800">7 days</option></select></label>
       <label>May delegate<select id="md"><option value="0">no</option><option value="1" selected>1 level</option><option value="2">2 levels</option></select></label></div>
     <label>Purpose<input id="note" value="Pay approved supplier invoices"></label>
-    <button class="gold" id="go">Sign warrant</button>
-    <details><summary>Identities</summary><ul id="keys" class="keys"></ul><div class="row"><input id="nk" placeholder="agent:new-name"><label class="cb"><input type="checkbox" id="nkr"> root</label><button class="ghost" id="addK">Create key</button></div></details>
+    <button class="primary wide" id="go">Sign warrant</button>
+    <details><summary>Identities</summary><ul id="keys" class="keys"></ul><div class="row"><input id="nk" placeholder="agent:new-name"><label class="cb"><input type="checkbox" id="nkr"> root</label><button class="sm" id="addK">Create key</button></div></details>
   </section>
 
   <section class="col doc">
     <article class="cert" id="cert">
       <div class="guil" aria-hidden="true"></div>
-      <div class="ch"><div><small>WARRANT</small><h1 id="cTitle">No warrant yet</h1></div><div class="seal"><span>W</span></div></div>
+      <div class="ch"><div><small>Warrant</small><h1 id="cTitle">No warrant yet</h1></div><div class="seal" aria-hidden="true"><span>W</span></div></div>
       <dl id="cDl"></dl>
       <table class="perm" id="cPerm"></table>
       <div class="chain" id="cChain"></div>
       <pre id="tok" class="tok"></pre>
-      <div class="row"><button class="ghost" id="copy">Copy token</button><button class="ghost" id="dele">Delegate to helper</button><button class="ghost danger" id="rev">Revoke</button><span id="msg" class="muted"></span></div>
+      <div class="row"><button class="sm" id="copy">Copy token</button><button class="sm" id="dele">Delegate to helper</button><button class="sm danger" id="rev">Revoke</button><span id="msg" class="muted"></span></div>
     </article>
   </section>
 
@@ -36,7 +36,7 @@
     <label>Resource<input id="vRes" value="vendor/4471"></label>
     <div class="g2"><label>Amount<input id="vAmt" type="number" value="240"></label><label>Currency<input id="vCur" value="EUR"></label></div>
     <label>Service<input id="vAud" value="payments-api"></label>
-    <button class="gold" id="ver">Check</button>
+    <button class="primary wide" id="ver">Check</button>
     <div class="stamp" id="stamp" hidden><b id="stW"></b><span id="stR"></span></div>
     <pre class="api">POST /v1/verify
 {"token": "…", "action": "payments:create",

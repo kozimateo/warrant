@@ -1,5 +1,6 @@
-<h1 align="center">Warrant</h1>
-<p align="center"><b>Verifiable permissions for AI agents.</b><br>Signed, scoped, expiring and delegable warrants that prove who authorised an agent, what it may do, and when that authority ends. Checked on every call, written to a tamper-evident ledger.</p>
+![Warrant](docs/cover.jpg)
+
+<p><b>Verifiable permissions for AI agents.</b><br>Signed, scoped, expiring and delegable warrants that prove who authorised an agent, what it may do, and when that authority ends. Checked on every call, written to a tamper-evident ledger.</p>
 
 ![Warrant console: issue, certificate, verify and audit ledger](docs/hero.webp)
 
