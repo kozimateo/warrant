@@ -16,7 +16,6 @@ class Denied(PermissionError):
     """Raised when a warrant does not allow the requested tool call."""
 
 
-
 def guarded(
     action,
     resource=lambda a: "*",
